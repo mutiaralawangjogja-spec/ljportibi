@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#243447">
+<title>Master Work Schedule 2027</title>
+<style>
+:root{--navy:#243447;--teal:#2a7f83;--gold:#d9a441;--bg:#f3f6f8;--card:#fff;--muted:#667085;--line:#dce3e8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#17212b}
+header{background:var(--navy);color:#fff;padding:18px 16px;position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0 0 5px}header p{margin:0;color:#dbe4eb;font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#fff;position:sticky;top:68px;z-index:4;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 13px;background:#e9eff2;color:var(--navy);font-weight:700}
+nav button.active{background:var(--teal);color:#fff}
+main{max-width:900px;margin:auto;padding:14px}
+section{display:none}section.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;margin:0 0 12px;box-shadow:0 2px 7px #1525360a}
+h2{font-size:18px;margin:4px 0 12px;color:var(--navy)}h3{font-size:14px;margin:0 0 9px;color:var(--teal)}
+label{display:block;font-size:12px;font-weight:700;color:#465565;margin:9px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5dc;border-radius:9px;font:inherit;background:#fff;color:#17212b}
+textarea{min-height:72px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button.primary,.action{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:#e9eff2;color:var(--navy);border:0;border-radius:9px;padding:10px 12px;font-weight:700}
+button.danger{background:#a63d40;color:#fff;border:0;border-radius:9px;padding:10px 12px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.badge{display:inline-block;padding:4px 8px;border-radius:12px;background:#edf4f4;color:#23666a;font-size:11px;font-weight:700}
+.check{display:flex;align-items:flex-start;gap:9px;margin:10px 0;font-size:14px}.check input{width:19px;height:19px;margin:0}
+.stat{font-size:25px;font-weight:700;color:var(--teal)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header{position:static}nav{top:0}.card{padding:12px}}
+</style>
+</head>
+<body>
+<header><h1>Master Work Schedule 2027</h1><p>Lawang Jogja Coffee &amp; Resto × Portibi Koffie · Mobile Work Log</p></header>
+<nav>
+<button class="active" data-tab="home">Ringkasan</button><button data-tab="daily">Daily Log</button>
+<button data-tab="content">Konten</button><button data-tab="project">Proyek</button>
+<button data-tab="issue">Issue Log</button><button data-tab="backup">Data &amp; Backup</button>
+</nav>
+<main>
+<section id="home" class="active">
+<div class="card"><h2>Dashboard hari ini</h2><div class="grid">
+<div><div class="small">Daily log tersimpan</div><div class="stat" id="countDaily">0</div></div>
+<div><div class="small">Konten tercatat</div><div class="stat" id="countContent">0</div></div>
+<div><div class="small">Proyek aktif</div><div class="stat" id="countProject">0</div></div>
+<div><div class="small">Issue terbuka</div><div class="stat" id="countIssue">0</div></div>
+</div></div>
+<div class="card"><h3>Rutinitas harian</h3>
+<p class="small">08.00 planning &amp; inbox · 08.15 story pagi · 09.00 sales/finance · 09.30 outlet walk · 11.00 deep work · 14.00 story · 15.30 content production · 17.00 peak readiness · 19.00 story · 20.00 review &amp; handover.</p>
+<p class="small"><b>Prinsip:</b> pilih maksimal 3 prioritas; delegasikan eksekusi; catat PIC, deadline dan bukti.</p></div>
+<div class="card"><h3>Weekly rhythm</h3>
+<div class="item"><b>Selasa</b> — Management &amp; Finance</div><div class="item"><b>Rabu</b> — Operational Excellence</div>
+<div class="item"><b>Kamis</b> — HR &amp; Team Development</div><div class="item"><b>Jumat</b> — Marketing &amp; Brand</div>
+<div class="item"><b>Sabtu</b> — Product &amp; Sales Growth</div><div class="item"><b>Minggu</b> — Business Review</div><div class="item"><b>Senin</b> — Personal Recovery</div></div>
+</section>
+<section id="daily">
+<div class="card"><h2>Tambah daily work log</h2>
+<div class="grid"><div><label>Tanggal</label><input id="dDate" type="date"></div><div><label>Brand</label><select id="dBrand"><option>Keduanya</option><option>Lawang Jogja</option><option>Portibi Koffie</option></select></div></div>
+<label>Kategori</label><select id="dCat"><option>Management</option><option>Finance</option><option>Operation</option><option>HR</option><option>Marketing</option><option>Product</option><option>Administration</option><option>Business Development</option></select>
+<label>Aktivitas / tugas</label><input id="dTask" placeholder="Contoh: review sales dan expense">
+<div class="grid"><div><label>PIC</label><input id="dPic" placeholder="Nama / posisi"></div><div><label>Deadline</label><input id="dDeadline" type="date"></div></div>
+<label>Status</label><select id="dStatus"><option>Belum Mulai</option><option>Proses</option><option>Menunggu</option><option>Selesai</option><option>Tertunda</option></select>
+<label>Hasil / catatan / follow-up</label><textarea id="dNotes" placeholder="Hasil, kendala, keputusan, next action"></textarea>
+<div class="row"><button class="primary" onclick="saveDaily()">Simpan daily log</button></div></div>
+<div class="card"><h3>Riwayat daily log</h3><div id="dailyList" class="small">Belum ada data.</div></div>
+</section>
+<section id="content">
+<div class="card"><h2>Content planner</h2>
+<div class="grid"><div><label>Tanggal publish</label><input id="cDate" type="date"></div><div><label>Brand</label><select id="cBrand"><option>Lawang Jogja</option><option>Portibi Koffie</option></select></div></div>
+<div class="grid"><div><label>Platform</label><select id="cPlatform"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Google Business</option></select></div><div><label>Format</label><select id="cFormat"><option>Story</option><option>Feed</option><option>Carousel</option><option>Reels</option><option>TikTok</option><option>Live</option></select></div></div>
+<label>Content pillar</label><select id="cPillar"><option>Brand Story</option><option>Product Highlight</option><option>Education</option><option>Behind The Scenes</option><option>Guest Experience</option><option>Promotion</option><option>Entertainment</option><option>Event</option><option>Team Culture</option></select>
+<label>Ide / judul konten</label><input id="cTitle" placeholder="Contoh: cerita di balik Kopi Kraton">
+<label>Brief, hook, shot list, caption atau CTA</label><textarea id="cBrief"></textarea>
+<div class="grid"><div><label>PIC</label><input id="cPic"></div><div><label>Status</label><select id="cStatus"><option>Ide</option><option>Brief</option><option>Produksi</option><option>Editing</option><option>Review</option><option>Terjadwal</option><option>Tayang</option><option>Tertunda</option></select></div></div>
+<label>Link asset / link publikasi</label><input id="cLink" placeholder="Tempel link Google Drive atau post">
+<div class="row"><button class="primary" onclick="saveContent()">Simpan konten</button></div></div>
+<div class="card"><h3>Daftar konten</h3><div id="contentList" class="small">Belum ada data.</div></div>
+</section>
+<section id="project">
+<div class="card"><h2>Project tracker</h2>
+<label>Nama proyek</label><input id="pName" placeholder="Contoh: Portibi Pekanbaru development">
+<label>Brand</label><select id="pBrand"><option>Keduanya</option><option>Lawang Jogja</option><option>Portibi Koffie</option></select>
+<label>Tujuan / definisi selesai</label><textarea id="pGoal"></textarea>
+<div class="grid"><div><label>Prioritas</label><select id="pPriority"><option>Tinggi</option><option>Normal</option><option>Rendah</option></select></div><div><label>Status</label><select id="pStatus"><option>Belum Mulai</option><option>Proses</option><option>Menunggu</option><option>Selesai</option><option>Tertunda</option></select></div></div>
+<div class="grid"><div><label>PIC</label><input id="pPic"></div><div><label>Deadline</label><input id="pDeadline" type="date"></div></div>
+<label>Next action / risiko</label><textarea id="pNext"></textarea>
+<div class="row"><button class="primary" onclick="saveProject()">Simpan proyek</button></div></div>
+<div class="card"><h3>Daftar proyek</h3><div id="projectList" class="small">Belum ada data.</div></div>
+</section>
+<section id="issue">
+<div class="card"><h2>Issue &amp; decision log</h2>
+<div class="grid"><div><label>Tanggal</label><input id="iDate" type="date"></div><div><label>Brand</label><select id="iBrand"><option>Keduanya</option><option>Lawang Jogja</option><option>Portibi Koffie</option></select></div></div>
+<label>Masalah / risiko</label><textarea id="iProblem"></textarea>
+<label>Dampak dan penyebab</label><textarea id="iImpact"></textarea>
+<label>Keputusan / solusi</label><textarea id="iSolution"></textarea>
+<div class="grid"><div><label>PIC</label><input id="iPic"></div><div><label>Deadline</label><input id="iDeadline" type="date"></div></div>
+<label>Status</label><select id="iStatus"><option>Open</option><option>In Progress</option><option>Waiting</option><option>Closed</option></select>
+<div class="row"><button class="primary" onclick="saveIssue()">Simpan issue</button></div></div>
+<div class="card"><h3>Daftar issue</h3><div id="issueList" class="small">Belum ada data.</div></div>
+</section>
+<section id="backup">
+<div class="card"><h2>Data &amp; backup</h2>
+<p class="small">Versi ini menyimpan data pada browser/perangkat yang sedang digunakan (local storage). Data tidak otomatis tersinkron ke HP lain atau anggota tim. Untuk pemakaian multi-user diperlukan hosting dan database/login.</p>
+<div class="row"><button class="primary" onclick="exportData()">Download backup JSON</button><button class="secondary" onclick="exportCSV()">Export semua log CSV</button></div>
+<label>Import backup JSON</label><input type="file" id="importFile" accept=".json">
+<div class="row"><button class="secondary" onclick="importData()">Import backup</button><button class="danger" onclick="clearData()">Hapus seluruh data lokal</button></div>
+<p class="small">Simpan backup secara berkala. Jangan gunakan perangkat bersama tanpa mengamankan akses browser.</p></div>
+</section>
+</main>
+<footer>Master Work Schedule 2027 · Prototype mobile-first · Data tersimpan di browser perangkat ini</footer>
+<script>
+const keys={daily:'mws_daily',content:'mws_content',project:'mws_project',issue:'mws_issue'};
+const get=k=>JSON.parse(localStorage.getItem(keys[k])||'[]');
+const put=(k,v)=>localStorage.setItem(keys[k],JSON.stringify(v));
+const val=id=>document.getElementById(id).value;
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active');
+}));
+function add(k,obj){let a=get(k);a.unshift({...obj,id:Date.now()});put(k,a);render();}
+function saveDaily(){if(!val('dTask').trim())return alert('Isi aktivitas terlebih dahulu.');add('daily',{date:val('dDate'),brand:val('dBrand'),cat:val('dCat'),task:val('dTask'),pic:val('dPic'),deadline:val('dDeadline'),status:val('dStatus'),notes:val('dNotes')});document.getElementById('dTask').value='';document.getElementById('dNotes').value='';}
+function saveContent(){if(!val('cTitle').trim())return alert('Isi ide/judul konten.');add('content',{date:val('cDate'),brand:val('cBrand'),platform:val('cPlatform'),format:val('cFormat'),pillar:val('cPillar'),title:val('cTitle'),brief:val('cBrief'),pic:val('cPic'),status:val('cStatus'),link:val('cLink')});document.getElementById('cTitle').value='';document.getElementById('cBrief').value='';}
+function saveProject(){if(!val('pName').trim())return alert('Isi nama proyek.');add('project',{name:val('pName'),brand:val('pBrand'),goal:val('pGoal'),priority:val('pPriority'),status:val('pStatus'),pic:val('pPic'),deadline:val('pDeadline'),next:val('pNext')});document.getElementById('pName').value='';}
+function saveIssue(){if(!val('iProblem').trim())return alert('Isi masalah/risiko.');add('issue',{date:val('iDate'),brand:val('iBrand'),problem:val('iProblem'),impact:val('iImpact'),solution:val('iSolution'),pic:val('iPic'),deadline:val('iDeadline'),status:val('iStatus')});document.getElementById('iProblem').value='';}
+function removeItem(k,id){if(!confirm('Hapus catatan ini?'))return;put(k,get(k).filter(x=>x.id!==id));render();}
+function list(k,target,fn){let a=get(k);document.getElementById(target).innerHTML=a.length?a.map(fn).join(''):'Belum ada data.';}
+function render(){
+ document.getElementById('countDaily').textContent=get('daily').length;
+ document.getElementById('countContent').textContent=get('content').length;
+ document.getElementById('countProject').textContent=get('project').filter(x=>x.status!=='Selesai').length;
+ document.getElementById('countIssue').textContent=get('issue').filter(x=>x.status!=='Closed').length;
+ list('daily','dailyList',x=>`<div class="item"><b>${safe(x.date)} · ${safe(x.task)}</b><br><span class="badge">${safe(x.brand)} · ${safe(x.status)}</span><p class="small">${safe(x.cat)} · PIC: ${safe(x.pic)} · Deadline: ${safe(x.deadline)}<br>${safe(x.notes)}</p><button class="secondary" onclick="removeItem('daily',${x.id})">Hapus</button></div>`);
+ list('content','contentList',x=>`<div class="item"><b>${safe(x.date)} · ${safe(x.title)}</b><br><span class="badge">${safe(x.brand)} · ${safe(x.platform)} · ${safe(x.format)} · ${safe(x.status)}</span><p class="small">${safe(x.pillar)} · PIC: ${safe(x.pic)}<br>${safe(x.brief)}<br>${safe(x.link)}</p><button class="secondary" onclick="removeItem('content',${x.id})">Hapus</button></div>`);
+ list('project','projectList',x=>`<div class="item"><b>${safe(x.name)}</b><br><span class="badge">${safe(x.brand)} · ${safe(x.priority)} · ${safe(x.status)}</span><p class="small">PIC: ${safe(x.pic)} · Deadline: ${safe(x.deadline)}<br>${safe(x.goal)}<br>Next: ${safe(x.next)}</p><button class="secondary" onclick="removeItem('project',${x.id})">Hapus</button></div>`);
+ list('issue','issueList',x=>`<div class="item"><b>${safe(x.date)} · ${safe(x.problem)}</b><br><span class="badge">${safe(x.brand)} · ${safe(x.status)}</span><p class="small">Dampak: ${safe(x.impact)}<br>Solusi: ${safe(x.solution)}<br>PIC: ${safe(x.pic)} · Deadline: ${safe(x.deadline)}</p><button class="secondary" onclick="removeItem('issue',${x.id})">Hapus</button></div>`);
+}
+function download(name,content,type){let b=new Blob([content],{type});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+function exportData(){download('master-work-schedule-backup.json',JSON.stringify({daily:get('daily'),content:get('content'),project:get('project'),issue:get('issue')},null,2),'application/json');}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+function exportCSV(){let all=[];for(let k of Object.keys(keys)){for(let x of get(k))all.push({type:k,...x});}let cols=['type','date','brand','task','cat','title','platform','format','name','problem','status','pic','deadline','notes','brief','goal','next','solution'];let csv=[cols.join(','),...all.map(x=>cols.map(c=>csvEscape(x[c])).join(','))].join('\n');download('master-work-schedule-export.csv','\ufeff'+csv,'text/csv;charset=utf-8');}
+function importData(){let f=document.getElementById('importFile').files[0];if(!f)return alert('Pilih file JSON backup.');let r=new FileReader();r.onload=()=>{try{let o=JSON.parse(r.result);for(let k of Object.keys(keys))if(Array.isArray(o[k]))put(k,o[k]);render();alert('Backup berhasil diimpor.');}catch(e){alert('File backup tidak valid.');}};r.readAsText(f);}
+function clearData(){if(!confirm('Yakin menghapus semua data dari browser ini? Tindakan tidak dapat dibatalkan.'))return;for(let k of Object.values(keys))localStorage.removeItem(k);render();}
+document.getElementById('dDate').valueAsDate=new Date();document.getElementById('cDate').valueAsDate=new Date();document.getElementById('iDate').valueAsDate=new Date();render();
+</script>
+</body></html>
